@@ -5,12 +5,18 @@ Required:
     - name
     - resource_group_name
     - virtual_machine_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                 = string
     resource_group_name  = string
     virtual_machine_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
